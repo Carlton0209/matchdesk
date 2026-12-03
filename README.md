@@ -4,6 +4,8 @@ An accounts-payable agent prototype. It clears the routine supplier invoices on 
 
 Built with React, TypeScript and SAP's open-source [UI5 Web Components](https://github.com/SAP/ui5-webcomponents-react) (Horizon theme). A local service uses Claude to read invoice documents into structured fields. All companies, people and amounts are fictional.
 
+**[Live demo](https://carlton0209.github.io/matchdesk/)**: try the [bank-change block](https://carlton0209.github.io/matchdesk/?invoice=D-1024), the [smudged scan](https://carlton0209.github.io/matchdesk/?invoice=D-1021) or the [price variance](https://carlton0209.github.io/matchdesk/?invoice=D-1017). The demo has no reading service, so “Read a new invoice” shows rule-only mode.
+
 ![Worklist: 14 invoices posted by the agent, 10 waiting for a person, blocked items first](docs/worklist.png)
 
 ## The problem
@@ -95,6 +97,7 @@ BASE=/matchdesk/ npm run build   # in Git Bash on Windows, prefix MSYS_NO_PATHCO
 
 ## Status and limits
 
+- Deployed: the static demo builds and publishes from `main` through GitHub Actions (tests run first).
 - Verified: engine and reader-mapping tests (20 passing), type checks for app and server, production build, and the main flows in a browser (worklist, detail, smudged-total correction, settings preview, offline fallback, phone width).
 - Not yet run: the live reading service against the Claude API. The code type-checks against the SDK, and its output path is covered by tests with a hand-written reader result.
 - Not tested with real AP staff. The scenarios come from common three-way-match exceptions, not from user research.
